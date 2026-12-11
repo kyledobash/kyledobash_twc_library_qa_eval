@@ -1,0 +1,11 @@
+node_modules/
+test-results/
+playwright-report/
+blob-report/
+.env
+.env.*
+!.env.example
+.DS_Store
+
+# The assessment handoff contains access details and should not be published.
+private/
