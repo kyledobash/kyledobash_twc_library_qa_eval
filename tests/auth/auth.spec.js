@@ -5,7 +5,7 @@ const { test, expect } = require('@playwright/test');
 const generalUserEmail = process.env.GENERAL_USER_EMAIL;
 const generalUserPassword = process.env.GENERAL_USER_PASSWORD;
 
-// check to ensure .env is set up correctly
+// check to ensure .env is set up correctly with general user creds
 test.skip(
   !generalUserEmail || !generalUserPassword,
   'Set GENERAL_USER_EMAIL and GENERAL_USER_PASSWORD in .env before running authentication tests.',
@@ -43,6 +43,8 @@ test.describe('Authentication', () => {
     await expect(page.getByRole('button', { name: 'Login', exact: true })).toBeVisible();
   });
 
+  // this may fail in the future if the My Rentals link is removed from
+  // the header for logged out users
   test('TC-AUTH-03: logged-out user cannot access My Rentals', async ({ page }) => {
     await login(page);
     await page.getByRole('button', { name: 'Logout', exact: true }).click();
